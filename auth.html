@@ -158,7 +158,11 @@ input:focus{border-color:var(--primary);box-shadow:0 0 0 3px #7c6cff25}
 </div>
 <script>
 const client = window.LughatiSupabase;
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script>
+const client = window.LughatiSupabase;
+  
 const translations = {
   ar: {
     login:"تسجيل الدخول", signup:"إنشاء حساب",
@@ -343,8 +347,6 @@ client?.auth.onAuthStateChange((event, session) => {
     console.log("Lughati user signed in.");
   }
 });
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="js/supabase.js"></script>
-<script>
+
 </body>
 </html>
