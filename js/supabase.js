@@ -18,7 +18,15 @@
     return;
   }
 
-  const client = window.supabase.createClient(
+  const client = window.LughatiSupabase;
+
+if (!window.supabase) {
+  showMessage("ERROR: Supabase library did not load.", "error");
+} else if (!client) {
+  showMessage("ERROR: Supabase client was not created.", "error");
+} else {
+  showMessage("SUCCESS: Supabase client is ready.", "success");
+}
     SUPABASE_URL,
     SUPABASE_KEY
   );
