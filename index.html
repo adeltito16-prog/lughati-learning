@@ -2,90 +2,98 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>لغتي | تعلم الإنجليزية</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f3f6fc;
-      color: #17233d;
-      text-align: center;
-    }
-    header {
-      background: #173b70;
-      color: white;
-      padding: 30px 15px;
-    }
-    header h1 { font-size: 36px; }
-    main {
-      max-width: 650px;
-      margin: 30px auto;
-      padding: 15px;
-    }
-    .card {
-      background: white;
-      padding: 25px;
-      margin: 20px 0;
-      border-radius: 15px;
-      box-shadow: 0 3px 12px #0001;
-    }
-    button {
-      background: #1769d2;
-      color: white;
-      border: 0;
-      padding: 13px 22px;
-      border-radius: 9px;
-      font-size: 17px;
-      cursor: pointer;
-      margin: 6px;
-    }
-    button:hover { background: #104c9c; }
-    #result { font-weight: bold; }
-    footer { padding: 25px; color: #667; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لغتي | تعلم الإنجليزية</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#17233c}
+header{background:#172b4d;color:white;padding:25px 18px;text-align:center}
+header h1{font-size:32px;margin:5px}
+header p{color:#dce7ff}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:15px}
+nav button{border:0;padding:12px 18px;border-radius:12px;background:#fff;color:#172b4d;font-weight:bold;cursor:pointer}
+main{max-width:850px;margin:auto;padding:15px}
+.card{background:white;padding:22px;margin-bottom:18px;border-radius:18px;box-shadow:0 4px 18px #15294c12}
+h2{color:#1c4c91}
+.lesson{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:14px 0;gap:10px}
+.lesson strong{font-size:18px}
+.tag{background:#e6f0ff;color:#1556a0;padding:7px 12px;border-radius:20px}
+.action{background:#2463eb;color:white;border:0;padding:12px 20px;border-radius:10px;font-size:16px;cursor:pointer}
+.action:hover{background:#174bbd}
+input{padding:12px;width:100%;border:1px solid #ddd;border-radius:10px;margin:10px 0}
+#result{font-weight:bold;margin-top:12px}
+footer{text-align:center;padding:25px;color:#667}
+</style>
 </head>
 <body>
 
 <header>
-  <h1>لغتي 🌍</h1>
-  <p>تعلم الإنجليزية من الصفر وباللغة العربية</p>
+<h1>🌍 لغتي Lughati</h1>
+<p>رحلتك لتعلم اللغة الإنجليزية تبدأ من هنا</p>
 </header>
 
+<nav>
+<button onclick="showSection('home')">الرئيسية</button>
+<button onclick="showSection('lessons')">الدروس</button>
+<button onclick="showSection('quiz')">الاختبار</button>
+</nav>
+
 <main>
-  <div class="card">
-    <h2>مرحباً بك في لغتي!</h2>
-    <p>ابدأ رحلتك لتعلم الإنجليزية خطوة بخطوة.</p>
-  </div>
+<section id="home" class="card">
+<h2>مرحباً بك في لغتي 👋</h2>
+<p>تعلم الإنجليزية خطوة بخطوة، من الصفر وحتى الاحتراف.</p>
+<p>🎯 هدفنا: تعلم كلمة جديدة كل يوم.</p>
+<button class="action" onclick="showSection('lessons')">ابدأ التعلم الآن</button>
+</section>
 
-  <div class="card">
-    <h2>الدرس الأول: التحية</h2>
-    <p>Hello = مرحباً</p>
-    <p>Good morning = صباح الخير</p>
-    <p>Thank you = شكراً</p>
-    <p>Goodbye = إلى اللقاء</p>
-  </div>
+<section id="lessons" class="card" hidden>
+<h2>📚 دروس المستوى الأول</h2>
+<div class="lesson"><strong>Hello</strong><span>مرحبا</span><span class="tag">تحية</span></div>
+<div class="lesson"><strong>Good morning</strong><span>صباح الخير</span><span class="tag">تحية</span></div>
+<div class="lesson"><strong>Thank you</strong><span>شكراً لك</span><span class="tag">عبارة</span></div>
+<div class="lesson"><strong>Goodbye</strong><span>إلى اللقاء</span><span class="tag">وداع</span></div>
+<div class="lesson"><strong>How are you?</strong><span>كيف حالك؟</span><span class="tag">سؤال</span></div>
+</section>
 
-  <div class="card">
-    <h2>اختبر معلوماتك</h2>
-    <p>ما معنى كلمة Hello؟</p>
-    <button onclick="check(true)">مرحباً</button>
-    <button onclick="check(false)">شكراً</button>
-    <p id="result"></p>
-  </div>
+<section id="quiz" class="card" hidden>
+<h2>🧠 اختبر معلوماتك</h2>
+<p>ما معنى كلمة Hello؟</p>
+<button class="action" onclick="answer(false)">شكراً</button>
+<button class="action" onclick="answer(true)">مرحبا</button>
+<button class="action" onclick="answer(false)">وداعاً</button>
+<p id="result"></p>
+</section>
+
+<section class="card">
+<h2>⭐ تقدمك في التعلم</h2>
+<p>عدد الإجابات الصحيحة: <strong id="score">0</strong></p>
+<p>استمر في التعلم، النجاح يأتي بالممارسة!</p>
+</section>
 </main>
 
-<footer>
-  © 2026 لغتي - Lughati
-</footer>
+<footer>© 2026 لغتي Lughati - جميع الحقوق محفوظة</footer>
 
 <script>
-function check(answer) {
-  document.getElementById("result").textContent =
-    answer ? "أحسنت! إجابة صحيحة 🎉" : "حاول مرة أخرى!";
+let score=0;
+function showSection(id){
+document.querySelectorAll('main section').forEach(s=>{
+if(s.id==='home'||s.id==='lessons'||s.id==='quiz')s.hidden=true;
+});
+document.getElementById(id).hidden=false;
+}
+function answer(correct){
+let result=document.getElementById('result');
+if(correct){
+score++;
+result.textContent='أحسنت! إجابة صحيحة 🎉';
+result.style.color='green';
+document.getElementById('score').textContent=score;
+}else{
+result.textContent='حاول مرة أخرى، لا تستسلم 💪';
+result.style.color='red';
+}
 }
 </script>
-
 </body>
 </html>
