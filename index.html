@@ -2,98 +2,95 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>لغتي | تعلم الإنجليزية</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#17233c}
-header{background:#172b4d;color:white;padding:25px 18px;text-align:center}
-header h1{font-size:32px;margin:5px}
-header p{color:#dce7ff}
-nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:15px}
-nav button{border:0;padding:12px 18px;border-radius:12px;background:#fff;color:#172b4d;font-weight:bold;cursor:pointer}
-main{max-width:850px;margin:auto;padding:15px}
-.card{background:white;padding:22px;margin-bottom:18px;border-radius:18px;box-shadow:0 4px 18px #15294c12}
-h2{color:#1c4c91}
-.lesson{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:14px 0;gap:10px}
-.lesson strong{font-size:18px}
-.tag{background:#e6f0ff;color:#1556a0;padding:7px 12px;border-radius:20px}
-.action{background:#2463eb;color:white;border:0;padding:12px 20px;border-radius:10px;font-size:16px;cursor:pointer}
-.action:hover{background:#174bbd}
-input{padding:12px;width:100%;border:1px solid #ddd;border-radius:10px;margin:10px 0}
-#result{font-weight:bold;margin-top:12px}
-footer{text-align:center;padding:25px;color:#667}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Lughati منصة عالمية لتعلم اللغات بطريقة تفاعلية.">
+  <title>Lughati – Learn Without Borders</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
 
-<header>
-<h1>🌍 لغتي Lughati</h1>
-<p>رحلتك لتعلم اللغة الإنجليزية تبدأ من هنا</p>
+<header class="header">
+  <div class="container navbar">
+    <div class="logo">🌍 Lughati</div>
+
+    <nav>
+      <a href="#home" data-translate="home">الرئيسية</a>
+      <a href="#courses" data-translate="courses">الدورات</a>
+      <a href="#about" data-translate="about">من نحن</a>
+    </nav>
+
+    <div>
+      <select onchange="changeLanguage(this.value)" aria-label="Language">
+        <option value="ar">العربية</option>
+        <option value="en">English</option>
+      </select>
+      <a class="button" href="#courses" data-translate="login">تسجيل الدخول</a>
+    </div>
+  </div>
 </header>
 
-<nav>
-<button onclick="showSection('home')">الرئيسية</button>
-<button onclick="showSection('lessons')">الدروس</button>
-<button onclick="showSection('quiz')">الاختبار</button>
-</nav>
-
 <main>
-<section id="home" class="card">
-<h2>مرحباً بك في لغتي 👋</h2>
-<p>تعلم الإنجليزية خطوة بخطوة، من الصفر وحتى الاحتراف.</p>
-<p>🎯 هدفنا: تعلم كلمة جديدة كل يوم.</p>
-<button class="action" onclick="showSection('lessons')">ابدأ التعلم الآن</button>
-</section>
+  <section class="hero" id="home">
+    <div class="container">
+      <h1 data-translate="title">افتح العالم بتعلم لغة جديدة</h1>
+      <p data-translate="description">
+        تعلم اللغات بطريقة سهلة وتفاعلية، وابدأ رحلتك نحو مستقبل عالمي.
+      </p>
+      <button class="button" onclick="startLearning()" data-translate="start">
+        ابدأ التعلم مجاناً
+      </button>
+    </div>
+  </section>
 
-<section id="lessons" class="card" hidden>
-<h2>📚 دروس المستوى الأول</h2>
-<div class="lesson"><strong>Hello</strong><span>مرحبا</span><span class="tag">تحية</span></div>
-<div class="lesson"><strong>Good morning</strong><span>صباح الخير</span><span class="tag">تحية</span></div>
-<div class="lesson"><strong>Thank you</strong><span>شكراً لك</span><span class="tag">عبارة</span></div>
-<div class="lesson"><strong>Goodbye</strong><span>إلى اللقاء</span><span class="tag">وداع</span></div>
-<div class="lesson"><strong>How are you?</strong><span>كيف حالك؟</span><span class="tag">سؤال</span></div>
-</section>
+  <section class="section" id="courses">
+    <div class="container">
+      <h2 class="section-title" data-translate="languages">اللغات المتاحة</h2>
 
-<section id="quiz" class="card" hidden>
-<h2>🧠 اختبر معلوماتك</h2>
-<p>ما معنى كلمة Hello؟</p>
-<button class="action" onclick="answer(false)">شكراً</button>
-<button class="action" onclick="answer(true)">مرحبا</button>
-<button class="action" onclick="answer(false)">وداعاً</button>
-<p id="result"></p>
-</section>
+      <div class="grid">
+        <article class="card">
+          <h3>🇬🇧 <span data-translate="english">اللغة الإنجليزية</span></h3>
+          <p>Learn English step by step.</p>
+          <a class="button" href="#" onclick="startLearning()">ابدأ</a>
+        </article>
 
-<section class="card">
-<h2>⭐ تقدمك في التعلم</h2>
-<p>عدد الإجابات الصحيحة: <strong id="score">0</strong></p>
-<p>استمر في التعلم، النجاح يأتي بالممارسة!</p>
-</section>
+        <article class="card">
+          <h3>🇫🇷 <span data-translate="french">اللغة الفرنسية</span></h3>
+          <p>Apprenez le français facilement.</p>
+          <a class="button" href="#" onclick="startLearning()">ابدأ</a>
+        </article>
+
+        <article class="card">
+          <h3>🇪🇸 <span data-translate="spanish">اللغة الإسبانية</span></h3>
+          <p>Learn Spanish with confidence.</p>
+          <a class="button" href="#" onclick="startLearning()">ابدأ</a>
+        </article>
+
+        <article class="card">
+          <h3>🇩🇪 <span data-translate="german">اللغة الألمانية</span></h3>
+          <p>Entdecken Sie die deutsche Sprache.</p>
+          <a class="button" href="#" onclick="startLearning()">ابدأ</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="container card">
+      <h2>🌍 Lughati – لغتي</h2>
+      <p>
+        منصة تعليمية عالمية تهدف إلى جعل تعلم اللغات متاحاً للجميع،
+        أينما كانوا وفي أي وقت.
+      </p>
+    </div>
+  </section>
 </main>
 
-<footer>© 2026 لغتي Lughati - جميع الحقوق محفوظة</footer>
+<footer class="footer">
+  <p>© 2026 Lughati – Learn Without Borders</p>
+</footer>
 
-<script>
-let score=0;
-function showSection(id){
-document.querySelectorAll('main section').forEach(s=>{
-if(s.id==='home'||s.id==='lessons'||s.id==='quiz')s.hidden=true;
-});
-document.getElementById(id).hidden=false;
-}
-function answer(correct){
-let result=document.getElementById('result');
-if(correct){
-score++;
-result.textContent='أحسنت! إجابة صحيحة 🎉';
-result.style.color='green';
-document.getElementById('score').textContent=score;
-}else{
-result.textContent='حاول مرة أخرى، لا تستسلم 💪';
-result.style.color='red';
-}
-}
-</script>
+<script src="js/app.js"></script>
 </body>
 </html>
