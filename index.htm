@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لغتي | تعلم الإنجليزية</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3f6fc;
+      color: #17233d;
+      text-align: center;
+    }
+    header {
+      background: #173b70;
+      color: white;
+      padding: 30px 15px;
+    }
+    header h1 { font-size: 36px; }
+    main {
+      max-width: 650px;
+      margin: 30px auto;
+      padding: 15px;
+    }
+    .card {
+      background: white;
+      padding: 25px;
+      margin: 20px 0;
+      border-radius: 15px;
+      box-shadow: 0 3px 12px #0001;
+    }
+    button {
+      background: #1769d2;
+      color: white;
+      border: 0;
+      padding: 13px 22px;
+      border-radius: 9px;
+      font-size: 17px;
+      cursor: pointer;
+      margin: 6px;
+    }
+    button:hover { background: #104c9c; }
+    #result { font-weight: bold; }
+    footer { padding: 25px; color: #667; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>لغتي 🌍</h1>
+  <p>تعلم الإنجليزية من الصفر وباللغة العربية</p>
+</header>
+
+<main>
+  <div class="card">
+    <h2>مرحباً بك في لغتي!</h2>
+    <p>ابدأ رحلتك لتعلم الإنجليزية خطوة بخطوة.</p>
+  </div>
+
+  <div class="card">
+    <h2>الدرس الأول: التحية</h2>
+    <p>Hello = مرحباً</p>
+    <p>Good morning = صباح الخير</p>
+    <p>Thank you = شكراً</p>
+    <p>Goodbye = إلى اللقاء</p>
+  </div>
+
+  <div class="card">
+    <h2>اختبر معلوماتك</h2>
+    <p>ما معنى كلمة Hello؟</p>
+    <button onclick="check(true)">مرحباً</button>
+    <button onclick="check(false)">شكراً</button>
+    <p id="result"></p>
+  </div>
+</main>
+
+<footer>
+  © 2026 لغتي - Lughati
+</footer>
+
+<script>
+function check(answer) {
+  document.getElementById("result").textContent =
+    answer ? "أحسنت! إجابة صحيحة 🎉" : "حاول مرة أخرى!";
+}
+</script>
+
+</body>
+</html>
