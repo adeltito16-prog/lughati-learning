@@ -1,0 +1,76 @@
+
+{
+  "platform": {
+    "name": "Lughati",
+    "name_ar": "لغتي",
+    "version": "1.0.0",
+    "launch_mode": "free",
+    "description": "Global multilingual learning platform"
+  },
+  "levels": [
+    {"id":"A1","name":"Beginner","name_ar":"مبتدئ"},
+    {"id":"A2","name":"Elementary","name_ar":"أساسي"},
+    {"id":"B1","name":"Intermediate","name_ar":"متوسط"},
+    {"id":"B2","name":"Upper Intermediate","name_ar":"فوق المتوسط"},
+    {"id":"C1","name":"Advanced","name_ar":"متقدم"},
+    {"id":"C2","name":"Proficiency","name_ar":"احترافي"}
+  ],
+  "skills": [
+    {"id":"vocabulary","name":"Vocabulary","name_ar":"المفردات","icon":"📚"},
+    {"id":"grammar","name":"Grammar","name_ar":"القواعد","icon":"✍️"},
+    {"id":"listening","name":"Listening","name_ar":"الاستماع","icon":"🎧"},
+    {"id":"speaking","name":"Speaking","name_ar":"المحادثة","icon":"🗣️"},
+    {"id":"reading","name":"Reading","name_ar":"القراءة","icon":"📖"},
+    {"id":"writing","name":"Writing","name_ar":"الكتابة","icon":"📝"},
+    {"id":"pronunciation","name":"Pronunciation","name_ar":"النطق","icon":"🔊"}
+  ],
+  "languages": [
+    {"id":"english","name":"English","native":"English","name_ar":"الإنجليزية","flag":"🇬🇧","enabled":true},
+    {"id":"french","name":"French","native":"Français","name_ar":"الفرنسية","flag":"🇫🇷","enabled":true},
+    {"id":"spanish","name":"Spanish","native":"Español","name_ar":"الإسبانية","flag":"🇪🇸","enabled":true},
+    {"id":"german","name":"German","native":"Deutsch","name_ar":"الألمانية","flag":"🇩🇪","enabled":true},
+    {"id":"italian","name":"Italian","native":"Italiano","name_ar":"الإيطالية","flag":"🇮🇹","enabled":true},
+    {"id":"portuguese","name":"Portuguese","native":"Português","name_ar":"البرتغالية","flag":"🇵🇹","enabled":true},
+    {"id":"dutch","name":"Dutch","native":"Nederlands","name_ar":"الهولندية","flag":"🇳🇱","enabled":true},
+    {"id":"russian","name":"Russian","native":"Русский","name_ar":"الروسية","flag":"🇷🇺","enabled":true},
+    {"id":"chinese","name":"Chinese","native":"中文","name_ar":"الصينية","flag":"🇨🇳","enabled":true},
+    {"id":"japanese","name":"Japanese","native":"日本語","name_ar":"اليابانية","flag":"🇯🇵","enabled":true},
+    {"id":"korean","name":"Korean","native":"한국어","name_ar":"الكورية","flag":"🇰🇷","enabled":true},
+    {"id":"turkish","name":"Turkish","native":"Türkçe","name_ar":"التركية","flag":"🇹🇷","enabled":true},
+    {"id":"arabic","name":"Arabic","native":"العربية","name_ar":"العربية","flag":"🌍","enabled":true},
+    {"id":"swedish","name":"Swedish","native":"Svenska","name_ar":"السويدية","flag":"🇸🇪","enabled":true},
+    {"id":"norwegian","name":"Norwegian","native":"Norsk","name_ar":"النرويجية","flag":"🇳🇴","enabled":true},
+    {"id":"polish","name":"Polish","native":"Polski","name_ar":"البولندية","flag":"🇵🇱","enabled":true},
+    {"id":"greek","name":"Greek","native":"Ελληνικά","name_ar":"اليونانية","flag":"🇬🇷","enabled":true},
+    {"id":"hindi","name":"Hindi","native":"हिन्दी","name_ar":"الهندية","flag":"🇮🇳","enabled":true},
+    {"id":"indonesian","name":"Indonesian","native":"Bahasa Indonesia","name_ar":"الإندونيسية","flag":"🇮🇩","enabled":true},
+    {"id":"ukrainian","name":"Ukrainian","native":"Українська","name_ar":"الأوكرانية","flag":"🇺🇦","enabled":true}
+  ],
+  "course_structure": {
+    "levels_per_language": 6,
+    "skills_per_level": 7,
+    "lesson_types": [
+      "vocabulary",
+      "grammar",
+      "listening",
+      "speaking",
+      "reading",
+      "writing",
+      "pronunciation",
+      "quiz",
+      "review"
+    ]
+  },
+  "gamification": {
+    "enabled": true,
+    "points_per_correct_answer": 10,
+    "daily_goal": 20,
+    "streak_enabled": true,
+    "badges_enabled": true
+  },
+  "access": {
+    "free": true,
+    "registration_required": false,
+    "premium": false
+  }
+}
