@@ -18,4 +18,15 @@
   );
 
   console.log("Lughati Supabase connected.");
+  window.LughatiSupabase
+  .from("profiles")
+  .select("id")
+  .limit(1)
+  .then(({ error }) => {
+    if (error) {
+      console.error("Lughati database test:", error.message);
+    } else {
+      console.log("Lughati database test successful.");
+    }
+  });
 })();
