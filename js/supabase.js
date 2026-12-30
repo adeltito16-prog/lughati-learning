@@ -1,6 +1,12 @@
-/* LUGHATI - SUPABASE CONNECTION */
+َ
+/* =========================================
+   LUGHATI - SUPABASE CONNECTION
+   AUTHENTICATION & ACCOUNT DISPLAY
+========================================= */
 
 (() => {
+  "use strict";
+
   const SUPABASE_URL =
     "https://gqesqygkbtbvqhubqqsh.supabase.co";
 
@@ -12,21 +18,69 @@
     return;
   }
 
-  window.LughatiSupabase = window.supabase.createClient(
+  const client = window.supabase.createClient(
     SUPABASE_URL,
     SUPABASE_KEY
   );
 
+  window.LughatiSupabase = client;
+
   console.log("Lughati Supabase connected.");
-  window.LughatiSupabase
-  .from("profiles")
-  .select("id")
-  .limit(1)
-  .then(({ error }) => {
-    if (error) {
-      console.error("Lughati database test:", error.message);
-    } else {
-      console.log("Lughati database test successful.");
+
+  async function updateAccountDisplay() {
+    const button = document.getElementById("account-button");
+    const nameElement = document.getElementById("account-name");
+
+    if (!button || !nameElement) return;
+
+    try {
+      const { data, error } = await client.auth.getUser();
+
+      if (error) throw error;
+
+      const user = data.user;
+
+      if (!user) {
+        button.textContent = "تسجيل الدخول";
+        button.href = "auth.html";
+        nameElement.hidden = true;
+        return;
+      }
+
+      const { data: profile, error: profileError } = await client
+        .from("profiles")
+        .select("username, full_name")
+        .eq("id", user.id)
+        .maybeSingle();
+
+      if (profileError) throw profileError;
+
+      const displayName =
+        profile?.full_name ||
+        profile?.username ||
+        user.user_metadata?.full_name ||
+        user.email?.split("@")[0] ||
+        "عضو لغتي";
+
+      button.textContent = "حسابي";
+      button.href = "auth.html";
+
+      nameElement.textContent = "مرحباً، " + displayName;
+      nameElement.hidden = false;
+
+    } catch (error) {
+      console.error("Account display error:", error.message);
     }
+  }
+
+  window.LughatiAccount = {
+    refresh: updateAccountDisplay
+  };
+
+  updateAccountDisplay();
+
+  client.auth.onAuthStateChange(() => {
+    updateAccountDisplay();
   });
+
 })();
