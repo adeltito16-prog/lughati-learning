@@ -1,0 +1,143 @@
+
+{
+  "version": "1.0",
+  "language": "english",
+  "level": "A1",
+  "title": "English Beginner Course",
+  "title_ar": "دورة الإنجليزية للمبتدئين",
+  "lessons": [
+    {
+      "id": "en-a1-001",
+      "title": "Greetings",
+      "title_ar": "التحيات",
+      "skill": "vocabulary",
+      "duration_minutes": 10,
+      "words": [
+        {"english":"Hello","arabic":"مرحبا","example":"Hello, Ahmed!"},
+        {"english":"Good morning","arabic":"صباح الخير","example":"Good morning, teacher."},
+        {"english":"Good evening","arabic":"مساء الخير","example":"Good evening, everyone."},
+        {"english":"Goodbye","arabic":"إلى اللقاء","example":"Goodbye, see you tomorrow."},
+        {"english":"Thank you","arabic":"شكرا لك","example":"Thank you for your help."},
+        {"english":"Please","arabic":"من فضلك","example":"Please, sit down."},
+        {"english":"Sorry","arabic":"آسف","example":"Sorry, I am late."},
+        {"english":"Welcome","arabic":"أهلا وسهلا","example":"Welcome to our school."}
+      ],
+      "quiz": [
+        {
+          "question":"What does Hello mean?",
+          "question_ar":"ما معنى Hello؟",
+          "options":["مرحبا","شكرا","وداعا"],
+          "answer":0
+        },
+        {
+          "question":"What does Thank you mean?",
+          "question_ar":"ما معنى Thank you؟",
+          "options":["صباح الخير","شكرا لك","من فضلك"],
+          "answer":1
+        }
+      ]
+    },
+    {
+      "id": "en-a1-002",
+      "title": "Introducing Yourself",
+      "title_ar": "التعريف بالنفس",
+      "skill": "speaking",
+      "duration_minutes": 15,
+      "phrases": [
+        {"english":"My name is Ahmed.","arabic":"اسمي أحمد."},
+        {"english":"I am from Algeria.","arabic":"أنا من الجزائر."},
+        {"english":"I am 25 years old.","arabic":"عمري 25 سنة."},
+        {"english":"Nice to meet you.","arabic":"سعيد بلقائك."},
+        {"english":"Where are you from?","arabic":"من أين أنت؟"},
+        {"english":"What is your name?","arabic":"ما اسمك؟"}
+      ],
+      "quiz": [
+        {
+          "question":"How do you say اسمي أحمد?",
+          "question_ar":"كيف تقول اسمي أحمد بالإنجليزية؟",
+          "options":["I am fine.","My name is Ahmed.","Good morning."],
+          "answer":1
+        }
+      ]
+    },
+    {
+      "id": "en-a1-003",
+      "title": "Numbers",
+      "title_ar": "الأرقام",
+      "skill": "vocabulary",
+      "duration_minutes": 12,
+      "words": [
+        {"english":"One","arabic":"واحد"},
+        {"english":"Two","arabic":"اثنان"},
+        {"english":"Three","arabic":"ثلاثة"},
+        {"english":"Four","arabic":"أربعة"},
+        {"english":"Five","arabic":"خمسة"},
+        {"english":"Six","arabic":"ستة"},
+        {"english":"Seven","arabic":"سبعة"},
+        {"english":"Eight","arabic":"ثمانية"},
+        {"english":"Nine","arabic":"تسعة"},
+        {"english":"Ten","arabic":"عشرة"}
+      ],
+      "quiz": [
+        {
+          "question":"What is the English word for خمسة?",
+          "question_ar":"ما ترجمة خمسة؟",
+          "options":["Three","Five","Seven"],
+          "answer":1
+        }
+      ]
+    },
+    {
+      "id": "en-a1-004",
+      "title": "Family",
+      "title_ar": "العائلة",
+      "skill": "vocabulary",
+      "duration_minutes": 12,
+      "words": [
+        {"english":"Father","arabic":"الأب"},
+        {"english":"Mother","arabic":"الأم"},
+        {"english":"Brother","arabic":"الأخ"},
+        {"english":"Sister","arabic":"الأخت"},
+        {"english":"Son","arabic":"الابن"},
+        {"english":"Daughter","arabic":"الابنة"},
+        {"english":"Family","arabic":"العائلة"},
+        {"english":"Parents","arabic":"الوالدان"}
+      ],
+      "quiz": [
+        {
+          "question":"What does Mother mean?",
+          "question_ar":"ما معنى Mother؟",
+          "options":["الأب","الأم","الأخت"],
+          "answer":1
+        }
+      ]
+    },
+    {
+      "id": "en-a1-005",
+      "title": "Basic Grammar: To Be",
+      "title_ar": "القواعد الأساسية: فعل يكون",
+      "skill": "grammar",
+      "duration_minutes": 15,
+      "explanation_ar":"نستخدم am مع I، ونستخدم is مع He وShe وIt، ونستخدم are مع You وWe وThey.",
+      "examples": [
+        {"english":"I am happy.","arabic":"أنا سعيد."},
+        {"english":"She is a student.","arabic":"هي طالبة."},
+        {"english":"They are friends.","arabic":"هم أصدقاء."}
+      ],
+      "quiz": [
+        {
+          "question":"Choose the correct answer: I ___ happy.",
+          "question_ar":"اختر الإجابة الصحيحة: أنا سعيد.",
+          "options":["is","am","are"],
+          "answer":1
+        },
+        {
+          "question":"Choose the correct answer: She ___ a teacher.",
+          "question_ar":"هي معلمة.",
+          "options":["am","are","is"],
+          "answer":2
+        }
+      ]
+    }
+  ]
+}
