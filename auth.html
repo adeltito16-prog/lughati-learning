@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Lughati | Your Language Journey</title>
+<style>
+:root {
+  --bg:#0b1220;
+  --panel:#111d30;
+  --text:#f4f7ff;
+  --muted:#9aabc3;
+  --primary:#7c6cff;
+  --accent:#24d6b2;
+  --border:rgba(255,255,255,.1);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Arial,sans-serif;
+  color:var(--text);
+  background:
+  radial-gradient(circle at 15% 20%,#26336a 0,transparent 35%),
+  radial-gradient(circle at 90% 80%,#124d4b 0,transparent 30%),
+  var(--bg);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+.container{
+  width:100%;
+  max-width:1050px;
+  min-height:650px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:rgba(17,29,48,.88);
+  border:1px solid var(--border);
+  border-radius:28px;
+  overflow:hidden;
+  box-shadow:0 30px 100px #0008;
+}
+.visual{
+  padding:55px 45px;
+  background:linear-gradient(145deg,#6657e8,#242d60 65%,#0d7770);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.logo{font-size:30px;font-weight:900;letter-spacing:-1px}
+.logo span{color:#8fffe2}
+.visual h1{font-size:43px;line-height:1.2;margin:25px 0}
+.visual p{font-size:16px;line-height:1.9;color:#e1e5ff}
+.visual .quote{
+  padding:20px;
+  border:1px solid #ffffff35;
+  background:#ffffff12;
+  border-radius:18px;
+  line-height:1.8;
+}
+.form-side{padding:45px 40px;display:flex;flex-direction:column;justify-content:center}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:35px}
+.topbar select{
+  background:#1b2940;color:white;border:1px solid var(--border);
+  padding:9px;border-radius:10px;
+}
+h2{font-size:29px;margin:0 0 10px}
+.subtitle{color:var(--muted);line-height:1.7;margin:0 0 27px}
+.tabs{display:flex;gap:8px;padding:5px;background:#0b1526;border-radius:13px;margin-bottom:25px}
+.tabs button{
+  flex:1;border:0;padding:12px;border-radius:10px;
+  color:var(--muted);background:transparent;font-weight:bold;cursor:pointer
+}
+.tabs button.active{background:var(--primary);color:white}
+label{display:block;font-size:13px;margin:17px 0 8px;color:#dce5f5}
+input{
+  width:100%;padding:15px 14px;border-radius:12px;
+  border:1px solid var(--border);background:#0b1526;color:white;
+  outline:none;font-size:15px;
+}
+input:focus{border-color:var(--primary);box-shadow:0 0 0 3px #7c6cff25}
+.submit{
+  width:100%;margin-top:23px;padding:15px;border:0;border-radius:12px;
+  color:white;background:linear-gradient(100deg,#7968ff,#5545dc);
+  font-size:16px;font-weight:bold;cursor:pointer;
+}
+.submit:disabled{opacity:.6;cursor:wait}
+.forgot{display:block;text-align:left;margin-top:15px;color:#a99eff;font-size:13px;cursor:pointer}
+.message{display:none;margin-top:17px;padding:13px;border-radius:12px;line-height:1.6;font-size:13px}
+.message.success{display:block;background:#0d493d;color:#9fffe2}
+.message.error{display:block;background:#54252d;color:#ffc2ca}
+.footer{margin-top:28px;text-align:center;color:var(--muted);font-size:12px}
+[hidden]{display:none!important}
+@media(max-width:760px){
+  body{padding:12px}
+  .container{grid-template-columns:1fr;max-width:480px}
+  .visual{padding:25px;min-height:220px}
+  .visual h1{font-size:28px;margin:12px 0}
+  .visual .quote{display:none}
+  .form-side{padding:28px 22px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <section class="visual">
+    <div class="logo">Lughati<span>.</span></div>
+    <div>
+      <h1>افتح العالم<br>بلغة جديدة.</h1>
+      <p>تعلم اللغات، اكتشف ثقافات جديدة، واصنع مستقبلك مع Lughati.</p>
+    </div>
+    <div class="quote">
+      "A different language is a different vision of life."
+      <br>تعلم لغة جديدة يعني اكتشاف عالم جديد.
+    </div>
+  </section>
+
+  <main class="form-side">
+    <div class="topbar">
+      <strong>Lughati Account</strong>
+      <select id="language">
+        <option value="ar">العربية</option>
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+      </select>
+    </div>
+
+    <h2 id="heading">مرحباً بعودتك</h2>
+    <p class="subtitle" id="subtitle">سجّل الدخول لمتابعة رحلتك التعليمية.</p>
+
+    <div class="tabs">
+      <button id="loginTab" class="active" type="button">تسجيل الدخول</button>
+      <button id="signupTab" type="button">إنشاء حساب</button>
+    </div>
+
+    <form id="authForm">
+      <div id="nameField" hidden>
+        <label for="fullName">الاسم الكامل</label>
+        <input id="fullName" type="text" autocomplete="name" placeholder="اسمك الكامل">
+      </div>
+
+      <label for="email">البريد الإلكتروني</label>
+      <input id="email" type="email" required autocomplete="email" placeholder="name@example.com">
+
+      <label for="password">كلمة المرور</label>
+      <input id="password" type="password" required minlength="8" autocomplete="current-password" placeholder="8 أحرف على الأقل">
+
+      <button class="submit" id="submitButton" type="submit">تسجيل الدخول</button>
+    </form>
+
+    <span class="forgot" id="forgotButton">نسيت كلمة المرور؟</span>
+    <div id="message" class="message" role="status" aria-live="polite"></div>
+
+    <div class="footer">© 2026 Lughati · Learn without borders</div>
+  </main>
+</div>
+<script>
+const client = window.LughatiSupabase;
+
+const translations = {
+  ar: {
+    login:"تسجيل الدخول", signup:"إنشاء حساب",
+    welcome:"مرحباً بعودتك", create:"أنشئ حسابك",
+    loginSub:"سجّل الدخول لمتابعة رحلتك التعليمية.",
+    signupSub:"ابدأ رحلتك التعليمية مع Lughati.",
+    name:"الاسم الكامل", email:"البريد الإلكتروني",
+    password:"كلمة المرور", forgot:"نسيت كلمة المرور؟",
+    loginSuccess:"تم تسجيل الدخول بنجاح.",
+    signupSuccess:"تم إنشاء الحساب. تحقق من بريدك الإلكتروني لتأكيده.",
+    reset:"أرسلنا رابط استعادة كلمة المرور إذا كان البريد مسجلاً.",
+    error:"حدث خطأ: ", loading:"يرجى الانتظار..."
+  },
+  en: {
+    login:"Log in", signup:"Create account",
+    welcome:"Welcome back", create:"Create your account",
+    loginSub:"Log in to continue your learning journey.",
+    signupSub:"Start your learning journey with Lughati.",
+    name:"Full name", email:"Email address",
+    password:"Password", forgot:"Forgot password?",
+    loginSuccess:"Logged in successfully.",
+    signupSuccess:"Account created. Check your email to confirm it.",
+    reset:"If registered, a password reset link has been sent.",
+    error:"Error: ", loading:"Please wait..."
+  },
+  fr: {
+    login:"Connexion", signup:"Créer un compte",
+    welcome:"Bon retour", create:"Créez votre compte",
+    loginSub:"Connectez-vous pour continuer votre apprentissage.",
+    signupSub:"Commencez votre parcours avec Lughati.",
+    name:"Nom complet", email:"Adresse e-mail",
+    password:"Mot de passe", forgot:"Mot de passe oublié ?",
+    loginSuccess:"Connexion réussie.",
+    signupSuccess:"Compte créé. Vérifiez votre e-mail.",
+    reset:"Si cette adresse existe, un lien a été envoyé.",
+    error:"Erreur : ", loading:"Veuillez patienter..."
+  }
+};
+
+let mode = "login";
+let language = "ar";
+
+const $ = id => document.getElementById(id);
+
+function showMessage(text, type) {
+  $("message").textContent = text;
+  $("message").className = "message " + type;
+}
+
+function setMode(value) {
+  mode = value;
+  const t = translations[language];
+
+  $("loginTab").classList.toggle("active", mode === "login");
+  $("signupTab").classList.toggle("active", mode === "signup");
+  $("nameField").hidden = mode !== "signup";
+  $("password").autocomplete =
+    mode === "login" ? "current-password" : "new-password";
+
+  $("heading").textContent =
+    mode === "login" ? t.welcome : t.create;
+
+  $("subtitle").textContent =
+    mode === "login" ? t.loginSub : t.signupSub;
+
+  $("submitButton").textContent =
+    mode === "login" ? t.login : t.signup;
+
+  $("forgotButton").hidden = mode !== "login";
+  $("message").className = "message";
+}
+
+function changeLanguage(value) {
+  language = value;
+  const t = translations[language];
+
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+  $("loginTab").textContent = t.login;
+  $("signupTab").textContent = t.signup;
+  $("fullName").previousElementSibling.textContent = t.name;
+  $("email").previousElementSibling.textContent = t.email;
+  $("password").previousElementSibling.textContent = t.password;
+  $("forgotButton").textContent = t.forgot;
+
+  setMode(mode);
+}
+
+$("loginTab").addEventListener("click", () => setMode("login"));
+$("signupTab").addEventListener("click", () => setMode("signup"));
+
+$("language").addEventListener("change", e => {
+  changeLanguage(e.target.value);
+});
+
+$("authForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const t = translations[language];
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  const button = $("submitButton");
+
+  button.disabled = true;
+  button.textContent = t.loading;
+
+  try {
+    if (!client) throw new Error("Supabase client unavailable.");
+
+    let result;
+
+    if (mode === "signup") {
+      const fullName = $("fullName").value.trim();
+
+      if (!fullName) throw new Error("Enter your full name.");
+
+      result = await client.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { full_name: fullName }
+        }
+      });
+
+      if (!result.error) {
+        showMessage(t.signupSuccess, "success");
+      }
+    } else {
+      result = await client.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (!result.error) {
+        showMessage(t.loginSuccess, "success");
+      }
+    }
+
+    if (result.error) throw result.error;
+
+  } catch (error) {
+    showMessage(t.error + error.message, "error");
+  } finally {
+    button.disabled = false;
+    button.textContent =
+      mode === "login" ? t.login : t.signup;
+  }
+});
+
+$("forgotButton").addEventListener("click", async () => {
+  const email = $("email").value.trim();
+  const t = translations[language];
+
+  if (!email) {
+    showMessage(t.error + "Enter your email address.", "error");
+    return;
+  }
+
+  try {
+    const { error } = await client.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin + "/auth.html"
+    });
+
+    if (error) throw error;
+    showMessage(t.reset, "success");
+
+  } catch (error) {
+    showMessage(t.error + error.message, "error");
+  }
+});
+
+if (!client) {
+  showMessage("Supabase connection is unavailable.", "error");
+}
+
+changeLanguage("ar");
+setMode("login");
+
+client?.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_IN" && session) {
+    console.log("Lughati user signed in.");
+  }
+});
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script>
+</body>
+</html>
