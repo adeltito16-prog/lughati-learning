@@ -367,8 +367,13 @@ $("forgotButton").addEventListener("click", async () => {
     return;
   }
 
-  if (!client) {
-    showMessage("Supabase connection is unavailable.", "error");
+ if (!window.supabase) {
+  showMessage("ERROR 1: Supabase library did not load.", "error");
+} else if (!client) {
+  showMessage("ERROR 2: Supabase client was not created.", "error");
+} else {
+  showMessage("SUCCESS: Supabase is ready.", "success");
+}
     return;
   }
 
