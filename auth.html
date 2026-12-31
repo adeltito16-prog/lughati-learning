@@ -3,18 +3,17 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101827">
 <title>Lughati | Account</title>
 
 <style>
-:root {
+:root{
   --bg:#0b1220;
   --panel:#111d30;
   --text:#f4f7ff;
   --muted:#9aabc3;
   --primary:#7c6cff;
-  --accent:#24d6b2;
   --border:rgba(255,255,255,.1);
 }
 *{box-sizing:border-box}
@@ -30,7 +29,7 @@ body{
 .container{
   width:100%;max-width:1050px;min-height:650px;
   display:grid;grid-template-columns:1fr 1fr;
-  background:rgba(17,29,48,.94);
+  background:rgba(17,29,48,.96);
   border:1px solid var(--border);
   border-radius:28px;overflow:hidden;
   box-shadow:0 30px 100px #0008;
@@ -90,7 +89,7 @@ input:focus{
   background:linear-gradient(100deg,#7968ff,#5545dc);
   font-size:16px;font-weight:bold;cursor:pointer;
 }
-.submit:disabled{opacity:.6;cursor:wait}
+button:disabled{opacity:.6;cursor:wait}
 .forgot{
   display:block;text-align:left;margin-top:15px;
   color:#a99eff;font-size:13px;cursor:pointer;
@@ -98,6 +97,7 @@ input:focus{
 .message{
   display:none;margin-top:17px;padding:13px;
   border-radius:12px;line-height:1.7;font-size:13px;
+  overflow-wrap:anywhere;
 }
 .message.success{display:block;background:#0d493d;color:#9fffe2}
 .message.error{display:block;background:#54252d;color:#ffc2ca}
@@ -129,6 +129,7 @@ input:focus{
 </section>
 
 <main class="form-side">
+
   <div class="topbar">
     <strong>Lughati Account</strong>
     <select id="language">
@@ -149,16 +150,18 @@ input:focus{
   </div>
 
   <form id="authForm">
+
     <div id="nameField" hidden>
-      <label for="fullName">الاسم الكامل</label>
+      <label id="nameLabel" for="fullName">الاسم الكامل</label>
       <input id="fullName" type="text" autocomplete="name">
     </div>
 
-    <label for="email">البريد الإلكتروني</label>
+    <label id="emailLabel" for="email">البريد الإلكتروني</label>
     <input id="email" type="email" required autocomplete="email">
 
-    <label for="password">كلمة المرور</label>
-    <input id="password" type="password" required minlength="8" autocomplete="current-password">
+    <label id="passwordLabel" for="password">كلمة المرور</label>
+    <input id="password" type="password" required
+      minlength="8" autocomplete="current-password">
 
     <button class="submit" id="submitButton" type="submit">
       تسجيل الدخول
@@ -166,21 +169,28 @@ input:focus{
   </form>
 
   <span class="forgot" id="forgotButton">نسيت كلمة المرور؟</span>
+
   <div id="message" class="message" role="status" aria-live="polite"></div>
+
   <div class="footer">© 2026 Lughati · Learn without borders</div>
 </main>
 </div>
 
+<!-- Supabase libraries -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase.js"></script>
 
 <script>
 "use strict";
 
-const client = window.LughatiSupabase;
+const $ = id => document.getElementById(id);
+
+let client = window.LughatiSupabase || null;
+let mode = "login";
+let language = "ar";
 
 const translations = {
-  ar: {
+  ar:{
     login:"تسجيل الدخول",
     signup:"إنشاء حساب",
     welcome:"مرحباً بعودتك",
@@ -194,10 +204,13 @@ const translations = {
     loginSuccess:"تم تسجيل الدخول بنجاح.",
     signupSuccess:"تم إنشاء الحساب. تحقق من بريدك الإلكتروني لتأكيده.",
     reset:"تم إرسال رابط استعادة كلمة المرور إذا كان البريد مسجلاً.",
-    error:"حدث خطأ: ",
-    loading:"يرجى الانتظار..."
+    loading:"يرجى الانتظار...",
+    enterName:"أدخل اسمك الكامل.",
+    enterEmail:"أدخل بريدك الإلكتروني أولاً.",
+    connection:"تعذر تحميل خدمة الحسابات. أعد تحميل الصفحة.",
+    error:"حدث خطأ: "
   },
-  en: {
+  en:{
     login:"Log in",
     signup:"Create account",
     welcome:"Welcome back",
@@ -211,10 +224,13 @@ const translations = {
     loginSuccess:"Logged in successfully.",
     signupSuccess:"Account created. Check your email to confirm it.",
     reset:"If registered, a password reset link has been sent.",
-    error:"Error: ",
-    loading:"Please wait..."
+    loading:"Please wait...",
+    enterName:"Enter your full name.",
+    enterEmail:"Enter your email address first.",
+    connection:"Account service unavailable. Reload the page.",
+    error:"Error: "
   },
-  fr: {
+  fr:{
     login:"Connexion",
     signup:"Créer un compte",
     welcome:"Bon retour",
@@ -228,27 +244,31 @@ const translations = {
     loginSuccess:"Connexion réussie.",
     signupSuccess:"Compte créé. Vérifiez votre e-mail.",
     reset:"Si cette adresse existe, un lien a été envoyé.",
-    error:"Erreur : ",
-    loading:"Veuillez patienter..."
+    loading:"Veuillez patienter...",
+    enterName:"Entrez votre nom complet.",
+    enterEmail:"Entrez votre adresse e-mail.",
+    connection:"Service indisponible. Rechargez la page.",
+    error:"Erreur : "
   }
 };
 
-let mode = "login";
-let language = "ar";
-
-const $ = id => document.getElementById(id);
-
-function showMessage(message, type) {
+function showMessage(message,type){
   $("message").textContent = message;
   $("message").className = "message " + type;
 }
 
-function setMode(value) {
+function clearMessage(){
+  $("message").textContent = "";
+  $("message").className = "message";
+}
+
+function setMode(value){
   mode = value;
   const t = translations[language];
 
-  $("loginTab").classList.toggle("active", mode === "login");
-  $("signupTab").classList.toggle("active", mode === "signup");
+  $("loginTab").classList.toggle("active",mode==="login");
+  $("signupTab").classList.toggle("active",mode==="signup");
+
   $("nameField").hidden = mode !== "signup";
 
   $("password").autocomplete =
@@ -264,10 +284,11 @@ function setMode(value) {
     mode === "login" ? t.login : t.signup;
 
   $("forgotButton").hidden = mode !== "login";
-  $("message").className = "message";
+
+  clearMessage();
 }
 
-function changeLanguage(value) {
+function changeLanguage(value){
   language = value;
   const t = translations[language];
 
@@ -277,24 +298,30 @@ function changeLanguage(value) {
 
   $("loginTab").textContent = t.login;
   $("signupTab").textContent = t.signup;
-  $("fullName").previousElementSibling.textContent = t.name;
-  $("email").previousElementSibling.textContent = t.email;
-  $("password").previousElementSibling.textContent = t.password;
+  $("nameLabel").textContent = t.name;
+  $("emailLabel").textContent = t.email;
+  $("passwordLabel").textContent = t.password;
   $("forgotButton").textContent = t.forgot;
 
   setMode(mode);
 }
-</script>
 
-<script>
-$("loginTab").addEventListener("click", () => setMode("login"));
-$("signupTab").addEventListener("click", () => setMode("signup"));
+/* Tabs */
+$("loginTab").addEventListener("click",()=>{
+  setMode("login");
+});
 
-$("language").addEventListener("change", event => {
+$("signupTab").addEventListener("click",()=>{
+  setMode("signup");
+});
+
+/* Language */
+$("language").addEventListener("change",event=>{
   changeLanguage(event.target.value);
 });
 
-$("authForm").addEventListener("submit", async event => {
+/* Login and signup */
+$("authForm").addEventListener("submit",async event=>{
   event.preventDefault();
 
   const t = translations[language];
@@ -302,106 +329,112 @@ $("authForm").addEventListener("submit", async event => {
   const password = $("password").value;
   const button = $("submitButton");
 
-  if (!client) {
-    showMessage("Supabase connection is unavailable.", "error");
+  if(!client){
+    showMessage(t.connection,"error");
+    return;
+  }
+
+  if(mode==="signup" && !$("fullName").value.trim()){
+    showMessage(t.enterName,"error");
     return;
   }
 
   button.disabled = true;
   button.textContent = t.loading;
 
-  try {
+  try{
     let result;
 
-    if (mode === "signup") {
+    if(mode==="signup"){
       const fullName = $("fullName").value.trim();
 
-      if (!fullName) {
-        throw new Error("Enter your full name.");
-      }
-
       result = await client.auth.signUp({
-        email,
-        password,
-        options: {
-          data: { full_name: fullName }
+        email:email,
+        password:password,
+        options:{
+          data:{
+            full_name:fullName
+          }
         }
       });
 
-      if (!result.error) {
-        showMessage(t.signupSuccess, "success");
-      }
+      if(result.error) throw result.error;
 
-    } else {
+      showMessage(t.signupSuccess,"success");
+
+    }else{
       result = await client.auth.signInWithPassword({
-        email,
-        password
+        email:email,
+        password:password
       });
 
-      if (!result.error) {
-        showMessage(t.loginSuccess, "success");
-      }
+      if(result.error) throw result.error;
+
+      showMessage(t.loginSuccess,"success");
+
+      setTimeout(()=>{
+        window.location.href = "index.html";
+      },1200);
     }
 
-    if (result.error) throw result.error;
+  }catch(error){
+    showMessage(t.error + error.message,"error");
 
-  } catch (error) {
-    showMessage(t.error + error.message, "error");
-
-  } finally {
+  }finally{
     button.disabled = false;
     button.textContent =
-      mode === "login" ? t.login : t.signup;
+      mode==="login" ? t.login : t.signup;
   }
 });
 
-$("forgotButton").addEventListener("click", async () => {
-  const email = $("email").value.trim();
+/* Password recovery */
+$("forgotButton").addEventListener("click",async()=>{
   const t = translations[language];
+  const email = $("email").value.trim();
 
-  if (!email) {
-    showMessage(
-      t.error + "Enter your email address.",
-      "error"
-    );
+  if(!email){
+    showMessage(t.enterEmail,"error");
     return;
   }
 
- if (!window.supabase) {
-  showMessage("ERROR 1: Supabase library did not load.", "error");
-} else if (!client) {
-  showMessage("ERROR 2: Supabase client was not created.", "error");
-} else {
-  showMessage("SUCCESS: Supabase is ready.", "success");
-}
+  if(!client){
+    showMessage(t.connection,"error");
     return;
   }
 
-  try {
-    const { error } =
-      await client.auth.resetPasswordForEmail(email, {
-        redirectTo: window.location.origin + "/auth.html"
-      });
+  try{
+    const {error} = await client.auth.resetPasswordForEmail(email,{
+      redirectTo:window.location.origin + "/auth.html"
+    });
 
-    if (error) throw error;
+    if(error) throw error;
 
-    showMessage(t.reset, "success");
+    showMessage(t.reset,"success");
 
-  } catch (error) {
-    showMessage(t.error + error.message, "error");
+  }catch(error){
+    showMessage(t.error + error.message,"error");
   }
 });
 
-if (!client) {
-  showMessage("Supabase connection is unavailable.", "error");
-}
-
+/* Startup */
 changeLanguage("ar");
 setMode("login");
 
-if (client) {
-  client.auth.onAuthStateChange((event, session) => {
-    if (event === "SIGNED_IN" && session) {
+if(!window.supabase){
+  showMessage(
+    "لم يتم تحميل مكتبة Supabase الخارجية.",
+    "error"
+  );
+}else if(!client){
+  showMessage(
+    "لم يتم إنشاء اتصال Supabase. تحقق من js/supabase.js.",
+    "error"
+  );
+}else{
+  console.log("Lughati authentication client ready.");
+
+  client.auth.onAuthStateChange((event,session)=>{
+    if(event==="SIGNED_IN" && session){
       console.log("Lughati user signed in.");
     }
   });
